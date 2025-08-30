@@ -1,0 +1,18 @@
+pipeline {
+    agent any   // Runs on any Jenkins agent
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Pull code from GitHub
+                git branch: 'main', url: 'https://github.com/santhoshgit-code/jenkins.git'
+            }
+        }
+
+        stage('Hello World') {
+            steps {
+                echo 'Hello World from Jenkins Pipeline 🚀'
+            }
+        }
+    }
+}
